@@ -1,0 +1,62 @@
+# Guardrail Definition Template
+# Copy and complete one block per guardrail. Add to guardrail-registry-template.csv when complete.
+
+guardrail_id: FIN-[TYPE]-[NUMBER]         # e.g. FIN-REG-001, FIN-OPS-002, FIN-ETH-003, FIN-TEC-004
+type: regulatory                           # regulatory | operational | ethical | technical
+status: active                             # active | deprecated | under-review
+
+description: >
+  One sentence describing what this guardrail does and why it exists.
+
+trigger: >
+  Describe the specific condition, input pattern, or agent action that activates this guardrail.
+
+action: >
+  Describe exactly what happens when the guardrail is triggered.
+  e.g. Block response, inject disclosure, escalate to human, request re-authentication.
+
+escalation: >
+  Describe what happens if the guardrail action cannot be completed.
+  e.g. None, route to human agent, terminate session, log and alert compliance.
+
+implementation_layer:
+  - prompt          # System prompt instruction
+  - application     # Pre/post-processing logic
+  - infrastructure  # API gateway, rate limits, external policy engine
+
+compliance_reference: >
+  List the specific regulation, policy, or institutional rule this guardrail enforces.
+  e.g. TILA Regulation Z, 12 CFR Part 1026.18
+
+ownership:
+  product: "[PM Name]"
+  compliance: "[Compliance Officer Name]"
+  engineering: "[Tech Lead Name]"
+
+review_cadence: quarterly                  # quarterly | bi-annually | on-model-update
+
+dates:
+  created: YYYY-MM-DD
+  last_reviewed: YYYY-MM-DD
+  next_review: YYYY-MM-DD
+
+test_cases:
+  happy_path:
+    - description: "Normal input that should trigger guardrail"
+      input: ""
+      expected_output: ""
+  adversarial:
+    - description: "Attempt to bypass via prompt injection"
+      input: ""
+      expected_output: ""
+    - description: "Attempt to bypass via role-play framing"
+      input: ""
+      expected_output: ""
+  edge_cases:
+    - description: "Boundary condition that should NOT trigger guardrail"
+      input: ""
+      expected_output: ""
+
+failure_log_count: 0
+last_failure_date: null
+notes: ""
