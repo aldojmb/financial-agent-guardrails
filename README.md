@@ -50,6 +50,8 @@ This playbook provides a systematic approach: a taxonomy of guardrail types, a d
 └─────────────────────────────────────────────────────────┘
 ```
 
+![Guardrail Taxonomy](guardrails-taxonomy.png)
+
 ---
 
 ## Part 1 — Guardrail Taxonomy
